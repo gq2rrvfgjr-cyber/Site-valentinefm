@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ma Valentine ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: pink;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== PAGE 1 ===== */
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: background 1s;
+}
+
+.box {
+  background: rgba(255,255,255,0.95);
+  padding: 30px 50px;
+  border-radius: 20px;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: all 1s;
+}
+
+h1 {
+  color: black;
+  margin-bottom: 20px;
+}
+
+button {
+  font-size: 18px;
+  padding: 10px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Boutons stylés individuellement */
+#yes {
+  background: #4CAF50;
+  color: white;
+}
+
+#no {
+  background: #FF69B4;
+  color: white;
+}
+
+#message {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* CŒURS ANIMÉS */
+.heart {
+  position: absolute;
+  opacity: 0.9;
+  animation-name: float;
+  animation-iteration-count: infinite;
+  transform-origin: center;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity:0; }
+  10% { opacity:1; scale(1); }
+  100% { transform: translateY(-10vh) scale(1) rotate(360deg); opacity:0.8; }
+}
+
+/* TEXTE PAGE 2 */
+.page2-text h1 {
+  color: black;
+  font-size: 50px;
+  margin: 0 0 20px 0;
+  text-align: center;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+.page2-text p {
+  color: black;
+  font-size: 32px;
+  text-align: center;
+  margin: 0;
+  opacity: 0;
+  animation: fadeIn 1s 1s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page page1">
+  <div class="box">
+    <h1>Veux-tu être ma Valentine ?</h1>
+    <button id="yes">Oui ❤️</button>
+    <button id="no">Non 💕</button>
+    <div id="message"></div>
+  </div>
+</div>
+
+<script>
+// Fonction pour créer des cœurs animés
+function createHearts(count, minSize = 15, maxSize = 35) {
+  for (let i = 0; i < count; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * (maxSize - minSize) + minSize) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heart.style.color = Math.random() > 0.5 ? "red" : "white";
+    heart.style.zIndex = Math.floor(Math.random() * 2);
+    document.body.appendChild(heart);
+  }
+}
+
+// CŒURS PAGE 1
+createHearts(30);
+
+// NOUVEAU BOUTON NON
+document.getElementById("no").addEventListener("click", () => {
+  const noBtn = document.getElementById("no");
+  const msg = document.getElementById("message");
+
+  noBtn.style.display = "none";
+
+  setTimeout(() => {
+    noBtn.style.display = "inline-block";
+    msg.innerText = "Ohhh... tu me fais fondre quand même 😉💕";
+  }, 800);
+});
+
+// BOUTON OUI avec NOUVEAU MESSAGE
+document.getElementById("yes").addEventListener("click", () => {
+  const page = document.querySelector(".page");
+  const box = document.querySelector(".box");
+
+  // Effet magique: enlever fond semi-transparent
+  box.style.background = "transparent";
+  box.style.boxShadow = "none";
+
+  // Nouveau message ultra mignon
+  box.innerHTML = `
+    <div class="page2-text">
+      <h1>Tu es mon soleil 🌞❤️</h1>
+      <p>Rendez-vous le 14 février, je t'aime de tout mon cœur 💖</p>
+    </div>
+  `;
+
+  // Beaucoup de cœurs pour effet magique
+  createHearts(100, 20, 45);
+});
+</script>
+
+</body>
+</html>
